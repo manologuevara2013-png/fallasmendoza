@@ -1667,5 +1667,20 @@
       }
     }
   </script>
+
+  <!-- PWA Paso 2: registrar el Service Worker para carga rápida y uso sin señal -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./sw.js")
+          .then(function(reg) {
+            console.log("Service Worker registrado. Scope:", reg.scope);
+          })
+          .catch(function(err) {
+            console.log("No se pudo registrar el Service Worker:", err);
+          });
+      });
+    }
+  </script>
 </body>
 </html>
